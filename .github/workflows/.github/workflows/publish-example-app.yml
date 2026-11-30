@@ -1,0 +1,41 @@
+name: Publish example app images
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'example-app/**'
+      - '.github/workflows/publish-example-app.yml'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push frontend
+        uses: docker/build-push-action@v6
+        with:
+          context: ./example-app/frontend
+          push: true
+          tags: erispi/example-frontend:latest
+
+      - name: Build and push backend
+        uses: docker/build-push-action@v6
+        with:
+          context: ./example-app/backend
+          push: true
+          tags: erispi/example-backend:latest

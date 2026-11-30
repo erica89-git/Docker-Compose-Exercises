@@ -1,8 +1,7 @@
 services:
   frontend:
     image: erispi/example-frontend:latest
-    ports:
-      - "5001:5001"
+
 
   backend:
     image: erispi/example-backend:latest

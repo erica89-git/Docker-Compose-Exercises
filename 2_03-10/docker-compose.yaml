@@ -1,0 +1,17 @@
+services:
+
+  frontend:
+    image: erispi/example-frontend:latest
+    ports:
+      - "5001:5001"
+
+  backend:
+    image: erispi/example-backend:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - REDIS_HOST=redis
+    restart: unless-stopped
+
+  redis:
+    image: redis
